@@ -4,6 +4,7 @@ import java.time.Duration;
 
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import core.BaseClass;
@@ -29,6 +30,15 @@ public class CommonFunctions extends BaseClass{
 		clickOnWebElement(element, 10);
 		element.clear();
 		element.sendKeys(text);
+	}
+	
+	/*
+	 * This function will use to select drop down by using visible text
+	 * Para(2): User need to pass 2 parameters - 1 Webelement & 2nd drop down text.
+	 */
+	public void selectByVisibleText(WebElement element, String text) {
+		Select dropdown = new Select(element);
+		dropdown.selectByVisibleText(text);
 	}
 
 }
